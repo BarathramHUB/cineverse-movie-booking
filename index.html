@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEVERSE | Movie Ticket Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Background effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-film"></i>
+            CINE<span>VERSE</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#offers">Offers</a>
+            <a href="#bookings">My Bookings</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="login-btn" onclick="openLogin()">
+                <i class="fa-regular fa-user"></i> Sign In
+            </button>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span class="live-dot"></span>
+                YOUR NEXT MOVIE EXPERIENCE STARTS HERE
+            </div>
+
+            <h1>
+                EXPERIENCE<br>
+                MOVIES <span>BEYOND</span><br>
+                IMAGINATION.
+            </h1>
+
+            <p>
+                Discover the latest blockbusters, choose your favourite seats
+                and book your tickets in just a few clicks.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#movies" class="primary-btn">
+                    Explore Movies <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#offers" class="secondary-btn">
+                    View Offers
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>50+</h3>
+                    <p>Movies</p>
+                </div>
+                <div>
+                    <h3>100+</h3>
+                    <p>Showtimes</p>
+                </div>
+                <div>
+                    <h3>24/7</h3>
+                    <p>Booking</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1100&q=85"
+                alt="Cinema theatre">
+            <div class="image-label">
+                <span>THE CINEMA EXPERIENCE</span>
+                <h3>Lights. Camera. Action.</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Section -->
+    <section class="movies-section section" id="movies">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-heading">NOW SHOWING</span>
+                <h2>Explore <span>Movies</span></h2>
+            </div>
+
+            <div class="movie-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search movies...">
+            </div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-genre="All">All Movies</button>
+            <button class="filter-btn" data-genre="Action">Action</button>
+            <button class="filter-btn" data-genre="Sci-Fi">Sci-Fi</button>
+            <button class="filter-btn" data-genre="Drama">Drama</button>
+            <button class="filter-btn" data-genre="Adventure">Adventure</button>
+        </div>
+
+        <div class="movie-grid" id="movieGrid">
+            <!-- Movies are added using JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offer-section section" id="offers">
+        <div class="offer-content">
+            <span class="small-heading">SPECIAL OFFER</span>
+            <h2>YOUR MOVIE NIGHT,<br><span>YOUR SAVINGS.</span></h2>
+            <p>Enjoy a special discount on your next booking.</p>
+
+            <div class="coupon">
+                <span>Use Coupon Code</span>
+                <strong>CINE10</strong>
+                <button onclick="copyCoupon()">Copy Code</button>
+            </div>
+        </div>
+
+        <div class="offer-icon">
+            <i class="fa-solid fa-ticket"></i>
+            <span>10% OFF</span>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section section">
+        <div class="section-heading centered">
+            <span class="small-heading">WHY CINEVERSE?</span>
+            <h2>Booking Made <span>Simple</span></h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-chair"></i>
+                <h3>Choose Your Seats</h3>
+                <p>Select your favourite seats with our interactive seat layout.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Quick Booking</h3>
+                <p>Book your favourite movie without complicated steps.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>Digital Tickets</h3>
+                <p>Get your booking confirmation instantly on your screen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings -->
+    <section class="bookings-section section" id="bookings">
+        <div class="section-heading">
+            <div>
+                <span class="small-heading">YOUR ACTIVITY</span>
+                <h2>My <span>Bookings</span></h2>
+            </div>
+        </div>
+
+        <div class="booking-list" id="bookingList">
+            <div class="empty-bookings">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>No bookings yet</h3>
+                <p>Your movie tickets will appear here after booking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-film"></i>
+                CINE<span>VERSE</span>
+            </a>
+            <p>Your gateway to an unforgettable movie experience.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CINEVERSE. All Rights Reserved.</p>
+            <p>Designed for movie lovers <i class="fa-solid fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-box booking-box">
+
+            <button class="close-btn" onclick="closeBooking()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="small-heading">BOOK YOUR TICKETS</span>
+            <h2 id="selectedMovieTitle">Movie Name</h2>
+
+            <div class="booking-options">
+                <label for="bookingDate">Select Date</label>
+                <input type="date" id="bookingDate">
+
+                <label for="theatre">Select Theatre</label>
+                <select id="theatre">
+                    <option value="PVR Cinemas">PVR Cinemas</option>
+                    <option value="INOX Cinemas">INOX Cinemas</option>
+                    <option value="AGS Cinemas">AGS Cinemas</option>
+                    <option value="SPI Cinemas">SPI Cinemas</option>
+                </select>
+
+                <label>Select Showtime</label>
+                <div class="showtime-list">
+                    <button class="time-btn active" data-time="10:30 AM">10:30 AM</button>
+                    <button class="time-btn" data-time="1:30 PM">1:30 PM</button>
+                    <button class="time-btn" data-time="4:30 PM">4:30 PM</button>
+                    <button class="time-btn" data-time="7:30 PM">7:30 PM</button>
+                </div>
+            </div>
+
+            <div class="screen-container">
+                <div class="screen">SCREEN THIS WAY</div>
+            </div>
+
+            <div class="seat-layout" id="seatLayout"></div>
+
+            <div class="seat-legend">
+                <span><i class="available-seat"></i> Available</span>
+                <span><i class="selected-seat"></i> Selected</span>
+                <span><i class="occupied-seat"></i> Occupied</span>
+            </div>
+
+            <div class="booking-summary">
+                <div>
+                    <span>Selected Seats</span>
+                    <strong id="selectedSeatText">None</strong>
+                </div>
+                <div>
+                    <span>Total Amount</span>
+                    <strong id="totalPrice">₹0</strong>
+                </div>
+            </div>
+
+            <button class="primary-btn full-btn" id="continueBtn">
+                Continue to Payment <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-box payment-box">
+            <button class="close-btn" onclick="closePayment()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="small-heading">FINAL STEP</span>
+            <h2>Complete Your <span>Booking</span></h2>
+
+            <div class="payment-summary" id="paymentSummary"></div>
+
+            <form id="paymentForm">
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name" required>
+
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" placeholder="Enter your email" required>
+
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod">
+                    <option value="UPI">UPI</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Cash at Counter">Cash at Counter (Demo)</option>
+                </select>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Confirm Booking <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+
+            <p class="demo-note">
+                <i class="fa-solid fa-lock"></i>
+                Demo payment only. No real payment will be collected.
+            </p>
+        </div>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div class="modal" id="ticketModal">
+        <div class="modal-box ticket-box">
+            <button class="close-btn" onclick="closeTicket()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2>Booking <span>Confirmed!</span></h2>
+            <p>Your movie ticket is ready.</p>
+
+            <div class="ticket-details" id="ticketDetails"></div>
+
+            <button class="primary-btn full-btn" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print Ticket
+            </button>
+
+            <button class="secondary-btn full-btn" onclick="closeTicket()">
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-box login-box">
+            <button class="close-btn" onclick="closeLogin()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="small-heading">WELCOME TO CINEVERSE</span>
+            <h2>Sign <span>In</span></h2>
+
+            <form id="loginForm">
+                <label for="loginName">Your Name</label>
+                <input type="text" id="loginName" placeholder="Enter your name" required>
+
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <button class="primary-btn full-btn" type="submit">
+                    Continue <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="demo-note">Demo sign-in. No account is created on a server.</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Message</span>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
